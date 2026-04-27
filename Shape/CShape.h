@@ -1,5 +1,5 @@
 /*! \file CShape.h
-    \brief Declaration of the class Shape
+    \brief Declaration of the base class Shape
 	\author Paolo Gastaldo
 */
 
@@ -8,13 +8,12 @@
 
 #define TEXTSIZE 1000
 
-using namespace std;
 
 /// @class Shape
-/// @brief to manage a generico object with a shape
+/// @brief to manage a generic object with a shape
 class Shape
 {
-private:
+protected:
 
     /// position of the shape in the page/grid
     float x;
@@ -72,7 +71,7 @@ public:
     float GetHeight();
     float GetWidth();
 
-    float GetArea();
+    float GetBoundingBoxArea();
 
     void GetText(char* string);
 

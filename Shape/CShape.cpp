@@ -9,6 +9,8 @@
 #include<new>        
 #include<cmath>      
 
+using namespace std;
+
 /// @brief helper: safe copy with null checks and guaranteed termination
 static void SafeStrCopy(char* dest, const char* src, size_t destSize) {
     if (!dest) return;
@@ -297,7 +299,7 @@ float Shape::GetWidth()
 
 /// @brief computes the area of the object
 /// @return area 
-float Shape::GetArea()
+float Shape::GetBoundingBoxArea()
 {
     return width * height;
 }
@@ -339,6 +341,6 @@ void Shape::Dump()
     std::cout << "  Position: (" << x << ", " << y << ")" << std::endl;
     std::cout << "  Width:  " << width << std::endl;
     std::cout << "  Height: " << height << std::endl;
-    std::cout << "  Area:   " << GetArea() << std::endl;
+    std::cout << "  Bounding Box Area:   " << GetBoundingBoxArea() << std::endl;
     std::cout << "  Text:   " << (text ? text : "(null)") << std::endl;
 }
